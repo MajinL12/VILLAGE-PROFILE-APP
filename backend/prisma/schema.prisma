@@ -1,0 +1,125 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// 1. MANAGEMENT AUTH SYSTEM (ADMIN & STAFF)
+model Admin {
+  id        String   @id @default(uuid())
+  username  String   @unique
+  password  String
+  name      String
+  role      String   @default("ADMIN") // SUPERADMIN atau ADMIN biasa
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// 2. DATA PENDIDIKAN & DEMOGRAFI (Data Master Penduduk)
+model Penduduk {
+  id        String   @id @default(uuid())
+  nik       String   @unique @db.VarChar(16)
+  noKk      String   @db.VarChar(16)
+  nama      String   @db.VarChar(100)
+  jk        String   @db.VarChar(1) // "L" atau "P"
+  usia      Int
+  pekerjaan String?  @db.VarChar(100)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relasi balik ke Profil Warga (Opsional jika penduduk belum mendaftar akun)
+  profil    Profil?
+
+  @@index([nama]) // Optimasi pencarian nama di dashboard admin
+  @@index([noKk]) // Optimasi pencarian berdasarkan Nomor Kartu Keluarga
+  @@index([jk])   // Optimasi filter jenis kelamin untuk statistik demografi
+}
+
+// 3. PROFIL USER / AKUN WARGA (Untuk keperluan login warga jika dibutuhkan)
+model Profil {
+  id         String   @id @default(uuid())
+  email      String?  @unique @db.VarChar(100)
+  password   String?  @db.VarChar(255)
+  avatarUrl  String?  @db.VarChar(255)
+  role       String   @default("WARGA") // WARGA, RT, RW, dll
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  // Relasi 1:1 ke data induk Penduduk
+  pendudukId String   @unique
+  penduduk   Penduduk @relation(fields: [pendudukId], references: [id], onDelete: Cascade)
+}
+
+// 4. PROFIL DESA MATRIX (Disesuaikan dengan payload backend & frontend)
+model VillageProfile {
+  id             Int      @id @default(autoincrement())
+  history        String   @default("") @db.Text
+  timeline       String?  @db.Text 
+  pemimpin       String?  @db.Text 
+  vision         String   @default("") @db.Text
+  mission        String   @default("") @db.Text
+  geography      String   @default("{}") @db.Text
+  organization   String   @default("{}") @db.Text 
+  demography     String?  @db.Text 
+  updatedAt      DateTime @updatedAt
+}
+
+// 5. STATISTIK RINGKAS PENDUDUK (Untuk chart/infografis cepat di landing page)
+model PopulationStat {
+  id          Int      @id @default(autoincrement())
+  year        Int
+  totalCount  Int
+  maleCount   Int
+  femaleCount Int
+  updatedAt   DateTime @updatedAt
+}
+
+// 6. BERITA, KEGIATAN & GALERI (CMS Content) - FIXED FOR FRONTEND
+model Post {
+  id        String   @id @default(uuid())
+  title     String
+  slug      String   @unique
+  content   String   @db.Text
+  category  String   // "BERITA", "KEGIATAN", atau "GALERI" sesuai dropdown frontend
+  imageUrl  String?  @db.Text // Base64 aman di @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([category])  // Optimasi filter berdasarkan kategori berita/kegiatan
+  @@index([createdAt]) // Optimasi pengurutan berita terbaru
+}
+
+// 7. ADMINISTRASI DESA (Template Surat / Dokumen)
+model Document {
+  id         String   @id @default(uuid())
+  title      String   // Nama dokumen misal "Surat Pengantar SKCK"
+  fileUrl    String   // Link download file template (Word/PDF)
+  category   String   // "SURAT" atau "TEMPLATE"
+  downloaded Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+// 8. KONTAK DARURAT & LAYANAN INSTANSI
+model Kontak {
+  id        String   @id @default(uuid())
+  nama      String   // Nama Perangkat / Instansi
+  jabatan   String   // Jabatan / Keterangan Layanan
+  noHp      String   // Nomor WhatsApp Aktif
+  foto      String?  @db.Text // Diubah ke @db.Text agar mampu menampung string Base64 atau URL panjang
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// 9. WEBSITE GLOBAL CONFIGURATION
+model WebSetting {
+  id          Int     @id @default(autoincrement())
+  villageName String  @default("Desa WakeaKea")
+  logoUrl     String?
+  address     String  @db.Text
+  email       String?
+  phone       String?
+  mapsUrl     String? @db.Text
+}

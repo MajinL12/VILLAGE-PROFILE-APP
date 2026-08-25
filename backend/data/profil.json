@@ -1,0 +1,35 @@
+{
+  "asalUsul": "s",
+  "timeline": [],
+  "pemimpin": [],
+  "visi": "",
+  "misi": {
+    "pemerintahan": "",
+    "pelayanan": "",
+    "ekonomi": "",
+    "sosial": ""
+  },
+  "perangkat": [],
+  "geografis": {
+    "batas": {
+      "utara": "",
+      "selatan": "",
+      "barat": "",
+      "timur": ""
+    },
+    "luas": "",
+    "mdpl": "",
+    "hujan": "",
+    "tani": "",
+    "mukim": "",
+    "petaUrl": ""
+  },
+  "demografi": {
+    "kk": "",
+    "pria": "",
+    "wanita": "",
+    "anak": "",
+    "produktif": "",
+    "lansia": ""
+  }
+}

@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Scroll halus */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Mencegah horizontal scroll */
+html,
+body {
+  overflow-x: hidden;
+}
+
+/* Semua gambar otomatis responsive */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Font lebih halus */
+body {
+  @apply bg-white text-gray-800 antialiased;
+}
+
+/* Semua elemen menghitung padding dengan benar */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
