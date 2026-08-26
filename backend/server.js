@@ -28,7 +28,7 @@ const loginLimiter = rateLimit({
 
 // Middleware konfigurasi CORS
 app.use(cors({
-  origin: process.env.FRONTEND_URL || "http://localhost:5173",
+  origin: process.env.FRONTEND_URL || "http://localhost:5173", "https://wakea-kea.vercel.app"
   credentials: true
 }));
 
