@@ -333,10 +333,10 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center space-y-4 text-center">
          
           <div className="flex space-x-4">
-            <a href="https://instagram.com" target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-gray-800 hover:bg-blue-600 hover:text-white flex items-center justify-center transition">
+            <a href="https://www.instagram.com/kkn_desa_wakea_kea2026?igsh=eW5uM2MwdjAyb25m" target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-gray-800 hover:bg-blue-600 hover:text-white flex items-center justify-center transition">
               <FaInstagram className="text-sm" />
             </a>
-           <a href="https://tiktok.com/@username_kkn" target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-gray-800 hover:bg-blue-600 hover:text-white flex items-center justify-center transition">
+           <a href="https://tiktok.com/@kkn_desawakeakea2026" target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-gray-800 hover:bg-blue-600 hover:text-white flex items-center justify-center transition">
               <FaTiktok className="text-sm" />
             </a>
             <a href="https://youtube.com" target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-gray-800 hover:bg-blue-600 hover:text-white flex items-center justify-center transition">

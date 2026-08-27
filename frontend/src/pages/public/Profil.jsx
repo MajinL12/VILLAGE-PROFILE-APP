@@ -47,7 +47,7 @@ export default function Profil() {
   const fetchProfilData = async () => {
     try {
       setLoading(true);
-      const res = await fetch("http://localhost:5000/api/profil");
+      const res = await fetch(`${baseURL}/api/profil`);
       if (res.ok) {
         const data = await res.json();
         if (data && Object.keys(data).length > 0) {
@@ -109,7 +109,7 @@ export default function Profil() {
         }
       });
 
-      const res = await fetch("http://localhost:5000/api/profil", {
+      const res = await fetch(`${baseURL}/api/profil`, {
         method: "PUT",
         body: formData,
       });
