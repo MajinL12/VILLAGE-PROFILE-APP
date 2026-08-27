@@ -39,6 +39,7 @@ export default function Profil() {
   // State untuk menampung file foto perangkat desa baru saat mode edit admin
   const [perangkatFiles, setPerangkatFiles] = useState({});
 
+  const baseURL = import.meta.env.VITE_API_URL || "http://localhost:5000";
   // 1. FETCH DATA DARI BACKEND SAAT MOUNT
   useEffect(() => {
     fetchProfilData();

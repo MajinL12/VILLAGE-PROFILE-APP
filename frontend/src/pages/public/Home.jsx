@@ -336,7 +336,7 @@ export default function Home() {
             <a href="https://www.instagram.com/kkn_desa_wakea_kea2026?igsh=eW5uM2MwdjAyb25m" target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-gray-800 hover:bg-blue-600 hover:text-white flex items-center justify-center transition">
               <FaInstagram className="text-sm" />
             </a>
-           <a href="https://tiktok.com/@kkn_desawakeakea2026" target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-gray-800 hover:bg-blue-600 hover:text-white flex items-center justify-center transition">
+           <a href="https://tiktok.com/@kkndesawakeakea2026" target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-gray-800 hover:bg-blue-600 hover:text-white flex items-center justify-center transition">
               <FaTiktok className="text-sm" />
             </a>
             <a href="https://youtube.com" target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-gray-800 hover:bg-blue-600 hover:text-white flex items-center justify-center transition">
