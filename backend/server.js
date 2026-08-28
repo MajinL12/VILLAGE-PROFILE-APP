@@ -13,6 +13,7 @@ const prisma = require('./prismaClient'); // Inisialisasi Prisma Client
 const supabase = require('./lib/supabase');
 
 const app = express();
+app.set('trust proxy', 1);
 const upload = multer({ storage: multer.memoryStorage() });
 const rateLimit = require('express-rate-limit');
 
