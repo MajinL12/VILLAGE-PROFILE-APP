@@ -126,16 +126,35 @@ py-3 bg-emerald-600 text-white rounded-xl text-xs font-bold hover:bg-emerald-700
                   const fileFormat = surat.format || surat.category || getFileExtension(fileUrl);
 
                   return (
-                    <a 
-                      key={surat.id || surat._id} 
-                      href={fileUrl} 
-                      target="_blank" 
-                      rel="noreferrer" 
-                      download
-                      className="bg-white p-5 rounded-xl border border-gray-100 border-l-4 border-l-indigo-600 shadow-sm flex flex-col
-sm:flex-row
-gap-3 hover:bg-indigo-50/40 transition-all cursor-pointer group"
-                    >
+                    <button
+  key={surat.id || surat._id}
+  onClick={async () => {
+    try {
+      const response = await fetch(fileUrl);
+
+      if (!response.ok) {
+        throw new Error("Gagal mengambil file");
+      }
+
+      const blob = await response.blob();
+      const blobUrl = window.URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = blobUrl;
+      link.download = namaDokumen || "dokumen.pdf";
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      window.URL.revokeObjectURL(blobUrl);
+    } catch (error) {
+      console.error("Gagal download:", error);
+      alert("Gagal mengunduh dokumen.");
+    }
+  }}
+  className="bg-white p-5 rounded-xl border border-gray-100 border-l-4 border-l-indigo-600 shadow-sm flex flex-col sm:flex-row gap-3 hover:bg-indigo-50/40 transition-all cursor-pointer group"
+>
                       <div>
                         <span className="font-bold text-gray-800 text-sm group-hover:text-indigo-600 transition-colors block">
                           {namaDokumen}
@@ -147,7 +166,7 @@ gap-3 hover:bg-indigo-50/40 transition-all cursor-pointer group"
                       <span className="text-indigo-600 text-xs font-bold border border-indigo-100 bg-indigo-50/50 px-3 py-1.5 rounded-lg group-hover:bg-indigo-600 group-hover:text-white transition-all">
                         Download ↓
                       </span>
-                    </a>
+                    </button>
                   );
                 })}
               </div>
