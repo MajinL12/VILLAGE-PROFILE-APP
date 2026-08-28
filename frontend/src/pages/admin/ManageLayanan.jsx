@@ -230,7 +230,7 @@ const handleFileUpload = async (e) => {
       fetchData();
     } catch (err) {
       console.error(`Gagal memproses aksi pada ${modalType}:`, err);
-      alert("Gagal menyimpan data. Pastikan semua field terisi dengan benar.");
+      alert("Ukuran file terlalu besar, maksimal 1MB");
     }
   };
 
