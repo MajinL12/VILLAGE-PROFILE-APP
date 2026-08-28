@@ -10,6 +10,7 @@ const authController = require('./controllers/authController');
 const { getProfil, updateProfil } = require('./controllers/profilController');
 
 const prisma = require('./prismaClient'); // Inisialisasi Prisma Client
+const supabase = require('./lib/supabase');
 
 const app = express();
 const upload = multer({ storage: multer.memoryStorage() });
@@ -27,11 +28,22 @@ const loginLimiter = rateLimit({
 });
 
 // Middleware konfigurasi CORS
+// Middleware konfigurasi CORS
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://wakea-kea.vercel.app"
+];
+
 app.use(cors({
-  origin: process.env.FRONTEND_URL || "http://localhost:5173",
+  origin: function (origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error("Not allowed by CORS"));
+    }
+  },
   credentials: true
 }));
-
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ limit: '1mb', extended: true }));
 app.use(cookieParser());
@@ -175,6 +187,45 @@ app.get('/api/layanan/dokumen', async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
+app.post(
+  '/api/layanan/dokumen/upload',
+  verifyToken,
+  upload.single('file'),
+  async (req, res, next) => {
+    try {
+      if (!req.file) {
+        return res.status(400).json({
+          message: "File tidak ditemukan"
+        });
+      }
+
+      const fileName = `${Date.now()}-${req.file.originalname}`;
+
+      const { error } = await supabase.storage
+        .from('Surat')
+        .upload(fileName, req.file.buffer, {
+          contentType: req.file.mimetype,
+          upsert: false
+        });
+
+      if (error) {
+        throw error;
+      }
+
+      const { data } = supabase.storage
+        .from('Surat')
+        .getPublicUrl(fileName);
+
+      return res.status(200).json({
+        fileUrl: data.publicUrl
+      });
+
+    } catch (err) {
+      console.error("Gagal upload dokumen:", err);
+      next(err);
+    }
+  }
+);
 app.post('/api/layanan/dokumen', verifyToken, async (req, res, next) => {
   try {
     const { title, fileUrl, category, namaDokumen, url, kategori } = req.body;
