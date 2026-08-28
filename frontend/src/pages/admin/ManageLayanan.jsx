@@ -36,35 +36,46 @@ export default function AdminLayanan() {
   }, []);
 
   // HANDLER UPLOAD FILE DOKUMEN
-  const handleFileUpload = async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
+const handleFileUpload = async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
 
-    const formData = new FormData();
-    formData.append("file", file);
+  const formData = new FormData();
+  formData.append("file", file);
 
-    setUploading(true);
-    try {
-      const res = await api.post("/api/layanan/dokumen/upload", formData, {
-        headers: { "Content-Type": "multipart/form-data" },
-      });
-      
-      setFormDokumen((prev) => ({
-        ...prev,
-        fileUrl: res.data.fileUrl || res.data.url || file.name,
-      }));
-      alert("File berhasil diunggah!");
-    } catch (err) {
-      console.warn("Endpoint upload khusus belum ada, menggunakan nama file lokal:", err);
-      setFormDokumen((prev) => ({
-        ...prev,
-        fileUrl: file.name,
-      }));
-      alert("File fisik dipilih. URL diset otomatis menggunakan nama file.");
-    } finally {
-      setUploading(false);
+  setUploading(true);
+
+  try {
+    const res = await api.post(
+      "/api/layanan/dokumen/upload",
+      formData
+    );
+
+    const fileUrl = res.data.fileUrl;
+
+    if (!fileUrl) {
+      throw new Error("Server tidak mengembalikan URL file.");
     }
-  };
+
+    setFormDokumen((prev) => ({
+      ...prev,
+      fileUrl
+    }));
+
+    alert("File berhasil diunggah!");
+  } catch (err) {
+    console.error("Gagal upload dokumen:", err);
+
+    setFormDokumen((prev) => ({
+      ...prev,
+      fileUrl: ""
+    }));
+
+    alert("Gagal mengunggah file. Silakan coba lagi.");
+  } finally {
+    setUploading(false);
+  }
+};
 
   // HANDLER UPLOAD FOTO MUKA KONTAK (Dilengkapi penanganan asynchronous yang aman)
   const handleFotoUpload = async (e) => {
